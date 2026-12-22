@@ -11,10 +11,6 @@ class Jaar {
         return jaar % 400 == 0 || (jaar % 100 != 0 && jaar % 4 == 0);
     }
 
-    int getJaar() {
-        return jaar;
-    }
-
     public String toString() {
         return String.valueOf(jaar);
     }
