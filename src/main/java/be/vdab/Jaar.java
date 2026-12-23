@@ -14,4 +14,16 @@ class Jaar {
     public String toString() {
         return String.valueOf(jaar);
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) return true;
+        if (!(obj instanceof Jaar j)) return false;
+        return jaar == j.jaar;
+    }
+
+    @Override
+    public int hashCode() {
+        return jaar;
+    }
 }
