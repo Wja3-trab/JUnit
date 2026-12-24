@@ -10,6 +10,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 class RekeningTest {
     private Rekening rekening;
@@ -66,5 +67,21 @@ class RekeningTest {
     void jeMagNietMeerAfhalenDanDatErOpDeRekeningStaat() {
         assertThatExceptionOfType(NotEnoughMoneyException.class).isThrownBy(() ->
                 rekening.afhalen(BigDecimal.TEN));
+    }
+
+    @Test
+    @DisplayName("Krijg een lijst met alle stortingen.")
+    void krijgEenLijstMetAlleStortingen() {
+        rekening.stort(BigDecimal.TEN);
+        rekening.stort(BigDecimal.ONE);
+        assertThat(rekening.getStortingen()).containsExactly(BigDecimal.TEN, BigDecimal.ONE);
+    }
+
+    @Test
+    @DisplayName("Krijg een gesorteerde lijst.")
+    void krijgEenGesorteerdeLijst() {
+        rekening.stort(BigDecimal.TEN);
+        rekening.stort(BigDecimal.ONE);
+        assertThat(rekening.getStortingenGesorteerd()).isSorted().containsExactly(BigDecimal.ONE, BigDecimal.TEN);
     }
 }

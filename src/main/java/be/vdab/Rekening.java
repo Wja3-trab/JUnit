@@ -1,23 +1,34 @@
 package be.vdab;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 class Rekening {
-    private BigDecimal saldo = BigDecimal.ZERO;
+    //    private BigDecimal saldo = BigDecimal.ZERO;
+    private final ArrayList<BigDecimal> saldo = new ArrayList<>();
 
     void stort(BigDecimal bedrag) {
         if (bedrag.compareTo(BigDecimal.ZERO) < 1)
             throw new IllegalArgumentException("Bedrag moet positief zijn.");
-        this.saldo = saldo.add(bedrag);
+        saldo.add(bedrag);
     }
 
     void afhalen(BigDecimal bedrag) {
-        if (bedrag.compareTo(saldo) > 0)
+        if (bedrag.compareTo(getSaldo()) > 0)
             throw new NotEnoughMoneyException("Niet voldoende saldo.");
-        this.saldo = saldo.subtract(bedrag);
+        saldo.add(bedrag.negate());
+    }
+
+    List<BigDecimal> getStortingen() {
+        return saldo;
+    }
+
+    List<BigDecimal> getStortingenGesorteerd() {
+        return saldo.stream().sorted().toList();
     }
 
     BigDecimal getSaldo() {
-        return saldo;
+        return saldo.stream().reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 }
